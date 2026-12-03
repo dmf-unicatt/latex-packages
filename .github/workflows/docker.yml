@@ -33,6 +33,9 @@ jobs:
           - base-image: ubuntu:26.04
             tag-name: ubuntu-26.04
             expected-texlive-version: "2025.20260124-1"
+          - base-image: ubuntu:26.10
+            tag-name: ubuntu-26.10
+            expected-texlive-version: "2026.20260711-2"
           - base-image: debian:testing
             tag-name: debian-testing
             expected-texlive-version: "2026.20261111-1"

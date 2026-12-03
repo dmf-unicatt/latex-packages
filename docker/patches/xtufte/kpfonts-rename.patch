@@ -1,0 +1,11 @@
+--- /usr/share/texlive/texmf-dist/tex/latex/xtufte/xtufte-common.def
++++ /usr/share/texlive/texmf-dist/tex/latex/xtufte/xtufte-common.def
+@@ -342,7 +342,7 @@
+       BoldFont = *-Bold,
+     ]
+   \fi
+-  \setmathfont{KpMath-Sans.otf}
++  \setmathfont{KpMathSans-Regular.otf}
+   \AtBeginDocument{\renewcommand\familydefault{\sfdefault}}
+   \usepackage[Scale=MatchLowercase]{juliamono}
+ \else

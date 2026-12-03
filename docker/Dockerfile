@@ -82,10 +82,17 @@ RUN patch -p0 < /tmp/drop_tikz_semicolons.patch && rm /tmp/drop_tikz_semicolons.
     patch -p0 < /tmp/add_if_false_branch.patch && rm /tmp/add_if_false_branch.patch
 
 # Apply xtufte patch to avoid requiring texlive-fonts-extras via the nofonts option
+# and patch for forward compatibility with kpfonts-otf 0.75
 COPY patches/xtufte /tmp/patches-xtufte
 RUN if [ -s "/tmp/patches-xtufte/fix-nofonts-${BASE_IMAGE}.patch" ]; then \
         echo "Applying patch fix-nofonts-${BASE_IMAGE}.patch"; \
         patch -p0 < /tmp/patches-xtufte/fix-nofonts-${BASE_IMAGE}.patch; \
+    else \
+        echo "Patch file is empty, skipping."; \
+    fi && \
+    if [ -s "/tmp/patches-xtufte/kpfonts-rename-${BASE_IMAGE}.patch" ]; then \
+        echo "Applying patch kpfonts-rename-${BASE_IMAGE}.patch"; \
+        patch -p0 < /tmp/patches-xtufte/kpfonts-rename-${BASE_IMAGE}.patch; \
     else \
         echo "Patch file is empty, skipping."; \
     fi \
